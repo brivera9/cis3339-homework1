@@ -10,13 +10,6 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.use((req, res, next) => {
-    if (req.url.startsWith('/api/')) {
-        req.url = req.url.slice(4);
-    }
-    next();
-});
-
 // Find students by name
 app.post('/api/find-student', async (req, res) => {
     try {
@@ -365,12 +358,6 @@ app.get('/api/enrollments/:courseId', async (req, res) => {
 const frontendPath = path.join(__dirname, '../vue-frontend/dist');
 
 app.use(express.static(frontendPath));
-
-// Support Vue Router page refreshes
-app.get(['/', '/courses', '/enrollment'], (req, res) => {
-    res.sendFile(path.join(frontendPath, 'index.html'));
-});
-
 
 // Support Vue Router page refreshes
 app.get(['/', '/courses', '/enrollment'], (req, res) => {
